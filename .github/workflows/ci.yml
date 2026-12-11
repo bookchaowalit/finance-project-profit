@@ -28,5 +28,13 @@ jobs:
       node-version: "22" # package.json engines: node >=22.12
       build-command: npm run build
 
+  # ADR-0007 design floor (12 rules, 5 widths) on the production build.
+  design-floor:
+    uses: bookchaowalit/platform-ci-workflows/.github/workflows/design-floor.yml@3c5e72882cb0f65269df2903d38c891004f2cdd9 # v1.6.11
+    with:
+      working-directory: apps/web
+      node-version: "22"
+      build-command: npm run build
+
   security:
     uses: bookchaowalit/platform-ci-workflows/.github/workflows/security.yml@493a7f5c322219e61245cf17f1fa34de2c35a22b # v1.6.6
