@@ -3,7 +3,9 @@ import { AUTH_FAILURE_TEXT } from '@/lib/error-text';
 export function SignedOut({ state, reason }: { state: 'config' | 'signed-out'; reason?: string | null }) {
   const failure = reason && Object.hasOwn(AUTH_FAILURE_TEXT, reason) ? AUTH_FAILURE_TEXT[reason] : null;
   return (
-    <main className="gate">
+    <>
+      <a className="skip" href="#main">ข้ามไปยังเนื้อหา</a>
+      <main id="main" tabIndex={-1} className="gate">
       <h1>กำไรโปรเจกต์</h1>
       <p className="gate-purpose">
         บันทึกมูลค่าสัญญา เงินที่ได้รับจริง เวลาทำงาน และค่าใช้จ่ายของแต่ละโปรเจกต์
@@ -34,5 +36,6 @@ export function SignedOut({ state, reason }: { state: 'config' | 'signed-out'; r
         </>
       )}
     </main>
+    </>
   );
 }
