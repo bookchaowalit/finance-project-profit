@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useId, useRef, useState, type SubmitEvent } from 'react';
 import { apiRequest, type ApiError } from '@/lib/api-client';
 import type { Project } from '@/lib/api-types';
 import { charLength, MAX_CLIENT, MAX_NAME, validateProject, type ProjectDraft } from '@/lib/forms';
@@ -59,7 +59,7 @@ export function ProjectForm({ mode, workspaceId, project, onDone, onCancel, onEr
   });
   const decimals = isCurrency(draft.currency) ? currencyDecimals(draft.currency) : 2;
 
-  async function submit(event: FormEvent) {
+  async function submit(event: SubmitEvent) {
     event.preventDefault();
     if (busy) return;
     const result = validateProject(draft, mode);
@@ -169,7 +169,7 @@ export function WorkspaceForm({ onDone, onCancel, onError }: { onDone: (id: stri
   const inputRef = useRef<HTMLInputElement>(null);
   useEffect(() => inputRef.current?.focus(), []);
 
-  async function submit(event: FormEvent) {
+  async function submit(event: SubmitEvent) {
     event.preventDefault();
     if (busy) return;
     const trimmed = name.trim();
