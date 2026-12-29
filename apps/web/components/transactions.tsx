@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
+import { useEffect, useId, useRef, useState, type SubmitEvent, type KeyboardEvent } from 'react';
 import { apiRequest } from '@/lib/api-client';
 import type { ApiError } from '@/lib/api-client';
 import type { Entry, EntryKind, Expense, Payment, TimeEntry } from '@/lib/api-types';
@@ -198,7 +198,7 @@ function EntryForm({
   const set = (key: keyof EntryDraft) => (value: string) => setDraft({ ...draft, [key]: value });
   const textLabel = kind === 'expenses' ? 'รายละเอียด' : 'หมายเหตุ (ไม่บังคับ)';
 
-  function submit(event: FormEvent) {
+  function submit(event: SubmitEvent) {
     event.preventDefault();
     if (busy) return;
     const result = validateEntry(kind, draft, currency);
